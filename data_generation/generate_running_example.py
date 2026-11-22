@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from rebalance_budget import rebalance_budget
+
 SEED = 42
 N = 80
 
@@ -89,11 +91,20 @@ def generate(seed: int = SEED, n: int = N) -> pd.DataFrame:
     runtime_min = rng.normal(110, 12, n)
     runtime_min = np.clip(runtime_min, 88, 158).round().astype(int)
 
+    # ---- 製作費の割り当ての入れ替え ----
+    # 式で作った製作費は原作の有無とほぼ無関係なので, 値の集まりはそのままに,
+    # 原作のある作品が製作費の高い側に多くなるよう割り当てだけを入れ替える.
+    # 視聴回数は log_budget_z から作ってあるので, ここでは変わらない.
+    # 目標と方法は rebalance_budget.py の冒頭を参照.
+    budget_int = np.array(
+        rebalance_budget(budget.round().astype(int), views_30d, has_source)
+    )
+
     df = pd.DataFrame({
         'movie_id':         [f'M{i:03d}' for i in range(1, n + 1)],
         'genre':            genres,
         'has_source':       has_source,
-        'budget':           budget.round().astype(int),
+        'budget':           budget_int,
         'views_30d':        views_30d,
         'rec_impressions':  rec_impressions,
         'rating_count':     rating_count,
