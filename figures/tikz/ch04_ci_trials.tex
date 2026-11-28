@@ -1,0 +1,26 @@
+% 第4章: 睡眠薬の二つの治験で, 寝つくまでの時間が短くなった分の95%信頼区間
+% 数値は本文どおり: 初めの治験 4〜16分, 別の治験 -2〜22分. どちらも平均10分
+% 作りは図5.2 (ch05_ci_compare.tex) と同じ
+\begin{tikzpicture}[x=0.36cm, y=1cm, font=\footnotesize]
+  % 軸
+  \draw[-stealth] (-6,0) -- (26,0) node[right] {分};
+  \foreach \t in {-5,0,5,10,15,20,25} {
+    \draw (\t,0) -- (\t,-0.08) node[below] {$\t$};
+  }
+  % 0分の線
+  \draw[densely dashed] (0,0) -- (0,2.3);
+  % 初めの治験
+  \draw[line width=2.2pt, black!55] (4,1.6) -- (16,1.6);
+  \draw[thick] (4,1.45) -- (4,1.75) (16,1.45) -- (16,1.75);
+  \fill (10,1.6) circle (2.4pt);
+  \node[above] at (4,1.75) {$4$};
+  \node[above] at (16,1.75) {$16$};
+  \node[left, align=right] at (-6.2,1.6) {初めの治験};
+  % 別の治験
+  \draw[line width=2.2pt, black!55] (-2,0.8) -- (22,0.8);
+  \draw[thick] (-2,0.65) -- (-2,0.95) (22,0.65) -- (22,0.95);
+  \fill (10,0.8) circle (2.4pt);
+  \node[above] at (-2,0.95) {$-2$};
+  \node[above] at (22,0.95) {$22$};
+  \node[left, align=right] at (-6.2,0.8) {別の治験};
+\end{tikzpicture}

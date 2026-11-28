@@ -1,0 +1,46 @@
+% 第6章: 製作費で分けた映画の, 原作のある作品とない作品の平均視聴回数 (上) と本数 (下)
+% 数値は running_example.csv から計算し本文と照合済み. 製作費の中央値は1.528億円 (本文 1.53億円)
+%   全体: 原作あり37本 274.1万回, なし43本 153.7万回
+%   製作費の低い映画40本: あり14本 190.7万回, なし26本 92.7万回
+%   製作費の高い映画40本: あり23本 324.8万回, なし17本 247.1万回
+% 作りは図 (予備校XとY, ch06_juku.tex) と同じ
+\begin{tikzpicture}[font=\footnotesize]
+  \begin{axis}[
+    name=views,
+    width=0.62\linewidth, height=4.4cm, scale only axis=false,
+    ybar=5pt, bar width=14pt,
+    ymin=0, ymax=400, ytick={0,100,200,300,400},
+    ylabel={平均視聴回数 (万回)},
+    xmin=-0.6, xmax=2.6,
+    xtick={0,1,2},
+    xticklabels={全体,製作費の低い映画,製作費の高い映画},
+    x tick label style={font=\footnotesize},
+    axis x line*=bottom, axis y line*=left,
+    legend style={draw=none, at={(0.5,1.04)}, anchor=south, font=\footnotesize, legend columns=2, /tikz/every even column/.append style={column sep=1em}},
+    legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.3cm,0.1cm);},
+    enlarge x limits=false,
+    nodes near coords, nodes near coords style={font=\scriptsize, /pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+  ]
+    \addplot[draw=black, fill=black!15] coordinates {(0,274.1) (1,190.7) (2,324.8)};
+    \addplot[draw=black, fill=black!65] coordinates {(0,153.7) (1,92.7) (2,247.1)};
+    \legend{原作のある作品, 原作のない作品}
+    \draw[black!40] (axis cs:0.5,0) -- (axis cs:0.5,400);
+  \end{axis}
+  \begin{axis}[
+    at={(views.south)}, anchor=north, yshift=-1.1cm,
+    width=0.62\linewidth, height=3.0cm, scale only axis=false,
+    ybar=5pt, bar width=14pt,
+    ymin=0, ymax=30, ytick={0,10,20,30},
+    ylabel={本数},
+    xmin=-0.6, xmax=2.6,
+    xtick={1,2},
+    xticklabels={製作費の低い映画,製作費の高い映画},
+    x tick label style={font=\footnotesize},
+    axis x line*=bottom, axis y line*=left,
+    enlarge x limits=false,
+    nodes near coords, nodes near coords style={font=\scriptsize},
+  ]
+    \addplot[draw=black, fill=black!15] coordinates {(1,14) (2,23)};
+    \addplot[draw=black, fill=black!65] coordinates {(1,26) (2,17)};
+  \end{axis}
+\end{tikzpicture}

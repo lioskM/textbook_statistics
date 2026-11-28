@@ -1,0 +1,25 @@
+% 第6章: 運動・体重・血圧の二つの場合. 体重が交絡になる場合 (左) と, 運動した結果として体重が変わる場合 (右)
+% 左右の割り当ては, 製作費の図 (ch06_paths.tex) と同じ (左が交絡, 右が結果として変わる場合)
+% どちらの場合も, 運動から血圧へ直接向かう矢印はない (本文の設定: 体重が変わらなければ運動しても血圧は変わらない / 運動しても体重も血圧も変わらない)
+\begin{tikzpicture}[
+    font=\small,
+    box/.style={draw, rounded corners=2pt, minimum width=2.1cm, minimum height=0.75cm, fill=black!5},
+    arr/.style={-stealth, thick, shorten >=1pt},
+  ]
+  % 左: 体重が運動するかどうかにも血圧にも先立つ
+  \node[box] (L-w)  at (0,1.6) {体重};
+  \node[box] (L-ex) at (-1.9,0) {運動};
+  \node[box] (L-bp) at (1.9,0) {血圧};
+  \draw[arr] (L-w) -- (L-ex);
+  \draw[arr] (L-w) -- (L-bp);
+  \node[font=\footnotesize] at (0,-0.9) {体重が交絡になる場合};
+  % 右: 運動が体重を減らし, 体重が血圧を下げる
+  \begin{scope}[xshift=7.2cm]
+    \node[box] (R-w)  at (0,1.6) {体重};
+    \node[box] (R-ex) at (-1.9,0) {運動};
+    \node[box] (R-bp) at (1.9,0) {血圧};
+    \draw[arr] (R-ex) -- (R-w);
+    \draw[arr] (R-w) -- (R-bp);
+    \node[font=\footnotesize] at (0,-0.9) {運動した結果として体重が変わる場合};
+  \end{scope}
+\end{tikzpicture}

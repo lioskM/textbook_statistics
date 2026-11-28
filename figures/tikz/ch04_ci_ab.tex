@@ -1,0 +1,24 @@
+% 第4章: 商品AとBのレビュー20件から計算した, 星の平均の95%信頼区間
+% 数値は本文どおり: 商品A 4.0 ± 1.96×0.16 = 3.7〜4.3, 商品B 4.0 ± 1.96×0.40 = 3.2〜4.8
+% 作りと横軸の縮尺は図4.3 (ch04_ci_n.tex) と同じ (1目盛り0.4)
+\begin{tikzpicture}[x=5.6cm, y=1cm, font=\footnotesize]
+  % 軸 (横軸は星の平均. 原点は 4.0)
+  \draw[-stealth] (-0.95,0) -- (0.95,0) node[right] {星};
+  \foreach \v/\l in {-0.8/3.2, -0.4/3.6, 0/4.0, 0.4/4.4, 0.8/4.8} {
+    \draw (\v,0) -- (\v,-0.08) node[below] {$\l$};
+  }
+  % 商品A
+  \draw[line width=2.2pt, black!55] (-0.3,1.6) -- (0.3,1.6);
+  \draw[thick] (-0.3,1.45) -- (-0.3,1.75) (0.3,1.45) -- (0.3,1.75);
+  \fill (0,1.6) circle (2.4pt);
+  \node[above] at (-0.3,1.75) {$3.7$};
+  \node[above] at (0.3,1.75) {$4.3$};
+  \node[left, align=right] at (-1.0,1.6) {商品A};
+  % 商品B
+  \draw[line width=2.2pt, black!55] (-0.8,0.8) -- (0.8,0.8);
+  \draw[thick] (-0.8,0.65) -- (-0.8,0.95) (0.8,0.65) -- (0.8,0.95);
+  \fill (0,0.8) circle (2.4pt);
+  \node[above] at (-0.8,0.95) {$3.2$};
+  \node[above] at (0.8,0.95) {$4.8$};
+  \node[left, align=right] at (-1.0,0.8) {商品B};
+\end{tikzpicture}
